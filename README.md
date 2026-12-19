@@ -1,11 +1,10 @@
 # WORLDENDER Mods — HoN Reborn Website
 
-Static showcase and direct-download catalog hosted on GitHub Pages at **https://worldender-honreborn.github.io/**.
+Static mod showcase and catalog hosted on GitHub Pages at **https://worldender-honreborn.github.io/**.
 
 - Browse previews, search, and filter **WORLDENDER** mods for **Heroes of Newerth Reborn** (EN / TH).
-- Download raw `.honmod` files directly — **no `.exe` required**.
-- Optional companion download link for open-source [Ender ModMan](https://github.com/nightkungzeroone/Ender-ModMan) (built directly by GitHub Actions with build provenance attestation).
-- Load any compatible CORS-enabled `catalog.json` feed via **Connect Catalog** (or `?catalog=<url>`).
+- Download and update mods through open-source [Ender ModMan](https://github.com/nightkungzeroone/Ender-ModMan) (built directly by GitHub Actions with build provenance attestation) — no direct `.honmod` links are served on the website.
+- Preview any compatible CORS-enabled `catalog.json` feed via **Connect Catalog** (or `?catalog=<url>`).
 
 ## Auto-Sync
 

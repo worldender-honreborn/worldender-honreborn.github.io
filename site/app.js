@@ -1,4 +1,4 @@
-// WORLDENDER Mods — Static GitHub Pages Catalog (zero innerHTML, strict URL & .honmod checks)
+// WORLDENDER Mods — Static GitHub Pages Catalog Showcase (zero innerHTML, strict URL checks)
 
 const I18N = {
   en: {
@@ -9,15 +9,15 @@ const I18N = {
     connectCatalog: "Connect Catalog",
     heroEyebrow: "HoN Reborn · Free Community Mods",
     heroSub:
-      "Preview screenshots and download raw .honmod files directly — no .exe required. Or use open-source Ender ModMan as a companion downloader alongside Newerth Forge.",
+      "Browse screenshots, details, and updates for every WORLDENDER mod. Download and keep them up to date with open-source Ender ModMan — works right alongside Newerth Forge.",
     browseMods: (n) => (n ? `Browse Mods (${n})` : "Browse Mods"),
     getApp: (v) => (v ? `Get Ender ModMan ${v}` : "Get Ender ModMan"),
-    trustRaw: "Raw .honmod · No .exe required",
+    trustCi: "Built by GitHub Actions",
     trustMit: "MIT Open Source",
     trustForge: "Works with Newerth Forge",
     trustHash: "SHA-256 Checksums",
     externalCatalog: "External Catalog",
-    externalWarn: "External feed — only download .honmod files from creators you trust.",
+    externalWarn: "External preview feed — only load catalog URLs in Ender ModMan from creators you trust.",
     copyShareLink: "Copy link",
     backToOfficial: "Back to WORLDENDER",
     modCount: (n) => (n === 1 ? "1 mod" : `${n} mods`),
@@ -34,8 +34,7 @@ const I18N = {
     photos: (n) => (n === 1 ? "1 photo" : `${n} photos`),
     requires: (name) => `Requires: ${name}`,
     heroBarsWarn: "Newerth Forge: turn off Custom Name and Profile in Settings",
-    downloadHonmod: "Download .honmod",
-    invalidDownload: "Blocked (not .honmod)",
+    getViaModMan: "Get via ModMan",
     details: "Details",
     file: "File",
     updated: "Updated",
@@ -47,14 +46,14 @@ const I18N = {
     copied: "Copied!",
     linkCopied: "Share link copied!",
     byAuthor: (a) => `by ${a}`,
-    appTagline: "Optional companion · Open Source (MIT) · Windows 10/11",
+    appTagline: "Official Mod Downloader · Open Source (MIT) · Windows 10/11",
     appDesc:
-      "A lightweight portable Windows tool to preview, download, and update WORLDENDER mods straight into extensions\\mods. Connects only on demand — never auto-downloads or auto-applies. Keep launching and applying with Newerth Forge as usual.",
+      "The lightweight portable Windows app to preview, download, and update all WORLDENDER mods straight into extensions\\mods. Connects only on demand — never auto-downloads or auto-applies. Keep launching and applying with Newerth Forge as usual.",
     downloadExe: (sz) => (sz ? `Download Ender-ModMan.exe (${sz})` : "Download Ender-ModMan.exe"),
     viewSource: "View Source",
     releaseNotes: "Release Notes",
     appDisclaimer:
-      "Built directly from public source by GitHub Actions using locked dependencies. Unsigned binary — Windows SmartScreen may prompt on first run (More info → Run anyway; requires WebView2). Use at your own discretion, or download raw .honmod files above.",
+      "Built directly from public source by GitHub Actions using locked dependencies. Unsigned binary — Windows SmartScreen may prompt on first run (More info → Run anyway; requires WebView2). Verify the SHA-256 or GitHub Attestation on the right before running.",
     verifyTitle: "Verifiable Build",
     verifySub: "Confirm the downloaded .exe matches the official GitHub Actions release.",
     attestLabel: "GitHub Attestation",
@@ -62,30 +61,30 @@ const I18N = {
     factPublished: "Released",
     factBase: "Based on",
     installTitle: "How to Install",
-    installSub: "Works cleanly alongside Newerth Forge — no separate .exe required.",
-    step1Title: "Download .honmod",
+    installSub: "Download mods with Ender ModMan, then enable and launch through Newerth Forge.",
+    step1Title: "Download Ender ModMan",
     step1Body:
-      "Pick any mod from the catalog above and click Download .honmod. If a mod lists Ender Options Hub as a requirement, download it too.",
-    step2Title: "Place in extensions\\mods",
+      "Grab the portable Ender-ModMan.exe above and launch it (no installer required). You can verify its SHA-256 or GitHub Attestation first.",
+    step2Title: "Pick & Download Mods",
     step2Body:
-      "Copy the .honmod file into your HoN Reborn extensions\\mods folder (or add it directly inside Newerth Forge → Custom Mod).",
+      "Open the WORLDENDER Mods tab inside Ender ModMan and download the mods you want. It saves mods directly into extensions\\mods and lets you check for updates anytime.",
     step3Title: "Enable & Launch",
     step3Body:
-      "Enable the mod in Newerth Forge, apply, and launch the game. Enable only one full HUD mod at a time (e.g. Emberforge, Ironbound, Dragonforge, or Pixelforge).",
+      "Enable the downloaded mods in Newerth Forge, apply, and launch the game. If a mod requires Ender Options Hub, enable it too — and use only one full HUD mod at a time.",
     forgeNoteTitle: "Using Ender Hero Bars with Newerth Forge?",
     forgeNoteBody:
       "Disable Newerth Forge's custom name option first so the hero health bar doesn't conflict:",
     footerTag: "HoN Reborn Community Mods · MIT License",
     footerCredits:
       "Ender ModMan apply engine is based on HoNR_ModMan v2.0.2 by RedBear (with upstream credits to Notausgang, Project-KONGOR-Open-Source, and Chaca). Thanks to Newerth Forge.",
-    footerRawRepo: "Raw .honmod Releases",
+    footerModMan: "Download Ender ModMan",
     footerSiteSource: "Site Source",
     cdTitle: "Connect a Mod Catalog",
     cdDesc:
-      "Enter any creator's GitHub shorthand (owner/repo) or a direct HTTPS catalog.json URL to preview and download their .honmod files.",
+      "Enter any creator's GitHub shorthand (owner/repo) or a direct HTTPS catalog.json URL to preview their mods here. To download them, add the same URL inside Ender ModMan.",
     cdLabel: "Catalog URL or owner/repo",
     cdHint:
-      "Note: Browsers require CORS headers (raw.githubusercontent.com or GitHub Pages work directly; GitHub Releases redirect without CORS — use Ender ModMan for release-hosted feeds). Only .honmod downloads are allowed.",
+      "Note: Browsers require CORS headers (raw.githubusercontent.com or GitHub Pages work directly; GitHub Releases redirect without CORS — open those inside Ender ModMan).",
     cdConnect: "Connect",
     errInvalidUrl: "Please enter owner/repo or a valid HTTPS catalog.json URL.",
     errCorsRelease:
@@ -102,15 +101,15 @@ const I18N = {
     connectCatalog: "เชื่อมแคตตาล็อก",
     heroEyebrow: "HoN Reborn · ม็อดฟรีโดย WORLDENDER",
     heroSub:
-      "ดูภาพพรีวิวและกดโหลดไฟล์ .honmod ตรง ๆ ได้เลยโดยไม่ต้องรัน .exe หรือใช้แอปโอเพนซอร์ส Ender ModMan เป็นตัวเสริมช่วยโหลด/อัปเดตคู่กับ Newerth Forge",
+      "ดูภาพพรีวิว รายละเอียด และอัปเดตล่าสุดของม็อด WORLDENDER ทุกตัว ดาวน์โหลดและอัปเดตได้ครบในที่เดียวผ่าน Ender ModMan (โอเพนซอร์ส) ใช้งานคู่กับ Newerth Forge ได้เลย",
     browseMods: (n) => (n ? `ดูม็อดทั้งหมด (${n})` : "ดูม็อดทั้งหมด"),
     getApp: (v) => (v ? `โหลด Ender ModMan ${v}` : "โหลด Ender ModMan"),
-    trustRaw: "ไฟล์ .honmod ตรง · ไม่ต้องใช้ .exe",
+    trustCi: "บิลด์ผ่าน GitHub Actions",
     trustMit: "โอเพนซอร์ส MIT",
     trustForge: "ใช้คู่ Newerth Forge ได้",
     trustHash: "มี SHA-256 ทุกไฟล์",
     externalCatalog: "แคตตาล็อกภายนอก",
-    externalWarn: "ลิงก์แคตตาล็อกภายนอก — ควรโหลดเฉพาะไฟล์ .honmod จากครีเอเตอร์ที่ไว้ใจ",
+    externalWarn: "ลิงก์แคตตาล็อกภายนอก (โหมดพรีวิว) — ควรนำลิงก์ไปโหลดใน Ender ModMan เฉพาะจากครีเอเตอร์ที่ไว้ใจ",
     copyShareLink: "คัดลอกลิงก์",
     backToOfficial: "กลับไป WORLDENDER",
     modCount: (n) => `${n} ม็อด`,
@@ -127,8 +126,7 @@ const I18N = {
     photos: (n) => `${n} รูป`,
     requires: (name) => `ต้องมี: ${name}`,
     heroBarsWarn: "Newerth Forge: ปิด \"ชื่อและโปรไฟล์กำหนดเอง\" ในตั้งค่าก่อน",
-    downloadHonmod: "โหลด .honmod",
-    invalidDownload: "บล็อก (ไม่ใช่ .honmod)",
+    getViaModMan: "โหลดผ่าน ModMan",
     details: "รายละเอียด",
     file: "ไฟล์",
     updated: "อัปเดต",
@@ -140,14 +138,14 @@ const I18N = {
     copied: "คัดลอกแล้ว!",
     linkCopied: "คัดลอกลิงก์แชร์แล้ว!",
     byAuthor: (a) => `โดย ${a}`,
-    appTagline: "ตัวช่วยเสริม (ไม่บังคับ) · โอเพนซอร์ส (MIT) · Windows 10/11",
+    appTagline: "ตัวโหลด & อัปเดตม็อดทางการ · โอเพนซอร์ส (MIT) · Windows 10/11",
     appDesc:
-      "โปรแกรมเล็ก ๆ พกพาได้สำหรับดูพรีวิว โหลด และอัปเดตม็อด WORLDENDER ลง extensions\\mods โดยตรง ต่อเน็ตเฉพาะตอนเปิดแท็บ/กดเช็ก ไม่โหลดหรือ Apply เอง และยังใช้ Newerth Forge เป็นตัวหลักในการรัน/Apply ได้เหมือนเดิม",
+      "โปรแกรมเล็ก ๆ พกพาได้สำหรับดูพรีวิว โหลด และอัปเดตม็อด WORLDENDER ทุกตัวลง extensions\\mods โดยตรง ต่อเน็ตเฉพาะตอนเปิดแท็บ/กดเช็ก ไม่โหลดหรือ Apply เอง และยังใช้ Newerth Forge เป็นตัวหลักในการรัน/Apply ได้เหมือนเดิม",
     downloadExe: (sz) => (sz ? `โหลด Ender-ModMan.exe (${sz})` : "โหลด Ender-ModMan.exe"),
     viewSource: "ดูซอร์สโค้ด",
     releaseNotes: "รายละเอียด Release",
     appDisclaimer:
-      "บิลด์จากซอร์สโค้ดสาธารณะโดยตรงผ่าน GitHub Actions (ล็อก dependency) ไฟล์ยังไม่เซ็นใบรับรอง — Windows SmartScreen อาจเตือนครั้งแรก (กด More info → Run anyway, ต้องมี WebView2) โปรดใช้วิจารณญาณ หรือโหลดไฟล์ .honmod ตรงด้านบนแทน",
+      "บิลด์จากซอร์สโค้ดสาธารณะโดยตรงผ่าน GitHub Actions (ล็อก dependency) ไฟล์ยังไม่เซ็นใบรับรอง — Windows SmartScreen อาจเตือนครั้งแรก (กด More info → Run anyway, ต้องมี WebView2) สามารถตรวจ SHA-256 หรือ GitHub Attestation ด้านขวาได้ก่อนใช้งาน",
     verifyTitle: "ตรวจความถูกต้องของไฟล์",
     verifySub: "เช็กว่าไฟล์ .exe ที่โหลดมาตรงกับที่ GitHub Actions บิลด์จากโค้ดจริง",
     attestLabel: "GitHub Attestation",
@@ -155,29 +153,29 @@ const I18N = {
     factPublished: "ปล่อยเมื่อ",
     factBase: "อิงจาก",
     installTitle: "วิธีติดตั้งม็อด",
-    installSub: "ใช้คู่กับ Newerth Forge ได้เลย — ไม่จำเป็นต้องโหลด .exe แยก",
-    step1Title: "ดาวน์โหลด .honmod",
+    installSub: "โหลดและอัปเดตม็อดด้วย Ender ModMan แล้วเปิดใช้งานและเข้าเกมผ่าน Newerth Forge ได้เลย",
+    step1Title: "โหลด Ender ModMan",
     step1Body:
-      "เลือกม็อดจากรายการด้านบนแล้วกดโหลด .honmod ถ้าม็อดไหนขึ้นว่าต้องใช้ Ender Options Hub ให้โหลดคู่กันไปด้วย",
-    step2Title: "วางใน extensions\\mods",
+      "ดาวน์โหลดไฟล์พกพา Ender-ModMan.exe ด้านบนแล้วเปิดใช้งานได้เลย (ไม่ต้องติดตั้ง) และสามารถตรวจ SHA-256 หรือ GitHub Attestation ก่อนได้",
+    step2Title: "เลือกโหลดม็อดที่ต้องการ",
     step2Body:
-      "คัดลอกไฟล์ .honmod ไปวางในโฟลเดอร์ extensions\\mods ของ HoN Reborn (หรือกดเพิ่มตรงใน Newerth Forge → Custom Mod)",
+      "เปิดแท็บ WORLDENDER Mods ใน Ender ModMan แล้วกดโหลดม็อดที่อยากใช้ แอปจะเซฟม็อดลง extensions\\mods โดยตรงและกดเช็กอัปเดตได้ตลอด",
     step3Title: "เปิดใช้งาน & เข้าเกม",
     step3Body:
-      "เปิดสวิตช์ม็อดใน Newerth Forge กด Apply แล้วเข้าเกมได้เลย (ม็อด HUD เต็มอย่าง Emberforge / Ironbound / Dragonforge / Pixelforge เปิดได้ทีละตัว)",
+      "เปิดสวิตช์ม็อดใน Newerth Forge กด Apply แล้วเข้าเกมได้เลย ม็อดไหนต้องใช้ Ender Options Hub ให้เปิดคู่กัน และม็อด HUD เต็มเปิดได้ทีละตัว",
     forgeNoteTitle: "ใช้ Ender Hero Bars คู่กับ Newerth Forge?",
     forgeNoteBody: "อย่าลืมปิดตัวคัสตอมเนมใน Newerth Forge ก่อนเพื่อไม่ให้หลอดเลือดชนกัน:",
     footerTag: "ม็อดคอมมูนิตี้ HoN Reborn · สัญญาอนุญาต MIT",
     footerCredits:
       "ระบบ Apply ของ Ender ModMan อิงจาก HoNR_ModMan v2.0.2 โดย RedBear (พร้อมเครดิตต้นฉบับ Notausgang, Project-KONGOR-Open-Source, Chaca) และขอบคุณทีม Newerth Forge",
-    footerRawRepo: "โหลด .honmod ตรง (GitHub)",
+    footerModMan: "ดาวน์โหลด Ender ModMan",
     footerSiteSource: "ซอร์สโค้ดเว็บนี้",
     cdTitle: "เชื่อมต่อแคตตาล็อกม็อด",
     cdDesc:
-      "ใส่ชื่อ repo แบบ owner/repo หรือลิงก์ HTTPS ของไฟล์ catalog.json เพื่อดูพรีวิวและโหลดไฟล์ .honmod ของครีเอเตอร์คนอื่น",
+      "ใส่ชื่อ repo แบบ owner/repo หรือลิงก์ HTTPS ของไฟล์ catalog.json เพื่อดูพรีวิวม็อดบนหน้านี้ หากต้องการดาวน์โหลดให้นำลิงก์เดียวกันไปเปิดใน Ender ModMan",
     cdLabel: "ลิงก์ Catalog URL หรือ owner/repo",
     cdHint:
-      "หมายเหตุ: เบราว์เซอร์ต้องใช้ลิงก์ที่เปิด CORS (เช่น raw.githubusercontent.com หรือ GitHub Pages — ลิงก์ GitHub Releases ไม่เปิด CORS ให้ใช้แอป Ender ModMan แทน) และอนุญาตเฉพาะไฟล์ .honmod เท่านั้น",
+      "หมายเหตุ: เบราว์เซอร์ต้องใช้ลิงก์ที่เปิด CORS (เช่น raw.githubusercontent.com หรือ GitHub Pages — ลิงก์ GitHub Releases ไม่เปิด CORS ให้เปิดในแอป Ender ModMan แทน)",
     cdConnect: "เชื่อมต่อ",
     errInvalidUrl: "กรุณากรอก owner/repo หรือลิงก์ HTTPS ของ catalog.json ที่ถูกต้อง",
     errCorsRelease:
@@ -187,12 +185,6 @@ const I18N = {
     errTooLarge: "ไฟล์ catalog.json ใหญ่เกิน 2 MB",
   },
 };
-
-const RESERVED_WIN = new Set([
-  "CON", "PRN", "AUX", "NUL",
-  "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9",
-  "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9",
-]);
 
 const MAX_CATALOG_BYTES = 2 * 1024 * 1024;
 const LOCAL_CATALOG = "./catalog.json";
@@ -294,17 +286,6 @@ function resolveSafeUrl(raw, baseUrl, allowHttp = false) {
   } catch {
     return null;
   }
-}
-
-function isSafeHonmodFilename(raw) {
-  const name = String(raw ?? "").trim();
-  if (!name || name.length > 180) return false;
-  if (name.includes("/") || name.includes("\\") || name.includes("..")) return false;
-  if (name.startsWith(".") || name.endsWith(".") || name.endsWith(" ")) return false;
-  if (/[\x00-\x1f:*?"<>|]/.test(name)) return false;
-  if (!name.toLowerCase().endsWith(".honmod")) return false;
-  const stem = name.split(".")[0].toUpperCase();
-  return !RESERVED_WIN.has(stem);
 }
 
 function captionFromUrl(url) {
@@ -490,8 +471,6 @@ function buildModCard(mod, index, totalVisible = 0) {
       : [];
   const previews = rawPreviews.map((u) => resolveSafeUrl(u, base)).filter(Boolean);
   const coverUrl = previews[0] || null;
-  const downloadUrl = resolveSafeUrl(mod.downloadUrl, base);
-  const safeFile = isSafeHonmodFilename(mod.fileName);
   const webUrl = resolveSafeUrl(mod.webUrl, base, true);
   const normName = fixModName(mod.modName || mod.name);
 
@@ -591,17 +570,13 @@ function buildModCard(mod, index, totalVisible = 0) {
         : "";
   const warnEl = noteText ? el("p", { className: "card-warn", text: noteText }) : null;
 
-  // Download CTA (strictly .honmod only)
-  const dlNode =
-    downloadUrl && safeFile
-      ? el("a", {
-          className: "ember-btn dl-btn",
-          href: downloadUrl,
-          download: mod.fileName,
-          rel: "noopener noreferrer",
-          text: t("downloadHonmod"),
-        })
-      : el("span", { className: "outline-btn dl-btn btn-disabled", text: t("invalidDownload") });
+  // CTA pointing to Ender ModMan download section (no direct .honmod file links on the site)
+  const dlNode = el("a", {
+    className: "outline-btn dl-btn",
+    href: "#app",
+    text: t("getViaModMan"),
+    "aria-label": `${t("getViaModMan")} — ${displayName}`,
+  });
 
   const actions = el(
     "div",
