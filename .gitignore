@@ -1,0 +1,9 @@
+# Local AI workspace notes & build artifacts (never commit)
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+HANDOFF.md
+.env
+.env.*
+*.log
+_dist/

@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https: data:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https:; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';"
+    />
+    <title>WORLDENDER Mods — HoN Reborn</title>
+    <meta
+      name="description"
+      content="Free HoN Reborn mods by WORLDENDER — preview screenshots, download raw .honmod files directly, or use open-source Ender ModMan alongside Newerth Forge."
+    />
+    <meta name="theme-color" content="#0b0d12" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="WORLDENDER Mods — HoN Reborn" />
+    <meta
+      property="og:description"
+      content="Browse previews and download free .honmod files directly for HoN Reborn, or grab open-source Ender ModMan (built by GitHub Actions)."
+    />
+    <meta property="og:url" content="https://worldender-honreborn.github.io/" />
+    <meta property="og:image" content="https://worldender-honreborn.github.io/assets/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#mods" data-i18n="skipToMods">Skip to mods</a>
+
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="#top" aria-label="WORLDENDER Mods home">
+          <img src="assets/icon-128.png" alt="" width="34" height="34" class="brand-icon" />
+          <span class="brand-text">
+            <strong>WORLDENDER</strong>
+            <span>HoN Reborn</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a href="#mods" data-i18n="navMods">Mods</a>
+          <a href="#app" data-i18n="navApp">Ender ModMan</a>
+          <a href="#install" data-i18n="navInstall">Install Guide</a>
+        </nav>
+
+        <div class="topbar-actions">
+          <button
+            type="button"
+            id="btn-open-catalog"
+            class="ghost-btn compact-btn"
+            data-i18n="connectCatalog"
+          >
+            Connect Catalog
+          </button>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" id="lang-en" class="lang-btn" aria-pressed="true">EN</button>
+            <button type="button" id="lang-th" class="lang-btn" aria-pressed="false">TH</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-inner">
+          <p class="eyebrow" data-i18n="heroEyebrow">HoN Reborn · Free Community Mods</p>
+          <h1 class="hero-title">WORLDENDER Mods</h1>
+          <p class="hero-sub" data-i18n="heroSub">
+            Preview screenshots and download raw .honmod files directly — no .exe required. Or use
+            open-source Ender ModMan as a companion downloader alongside Newerth Forge.
+          </p>
+          <div class="hero-ctas">
+            <a href="#mods" class="ember-btn cta-btn" id="hero-browse-btn">Browse Mods</a>
+            <a href="#app" class="outline-btn cta-btn" id="hero-app-btn">Get Ender ModMan</a>
+          </div>
+          <ul class="trust-row">
+            <li data-i18n="trustRaw">Raw .honmod · No .exe required</li>
+            <li data-i18n="trustMit">MIT Open Source</li>
+            <li data-i18n="trustForge">Works with Newerth Forge</li>
+            <li data-i18n="trustHash">SHA-256 Checksums</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="mods" class="section" aria-labelledby="mods-heading">
+        <div class="container">
+          <div id="custom-source-banner" class="source-banner" hidden>
+            <div class="source-banner-text">
+              <strong id="custom-source-title">External Catalog</strong>
+              <span id="custom-source-url" class="mono-dim"></span>
+              <p data-i18n="externalWarn">
+                External feed — only download .honmod files from creators you trust.
+              </p>
+            </div>
+            <div class="source-banner-actions">
+              <button type="button" id="btn-share-source" class="ghost-btn compact-btn" data-i18n="copyShareLink">
+                Copy link
+              </button>
+              <button type="button" id="btn-reset-source" class="outline-btn compact-btn" data-i18n="backToOfficial">
+                Back to WORLDENDER
+              </button>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <div>
+              <div class="section-title-row">
+                <h2 id="mods-heading">WORLDENDER Mods</h2>
+                <span id="mod-count-pill" class="count-pill tabular-nums">0 mods</span>
+              </div>
+              <p id="catalog-meta" class="section-meta"></p>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="search-wrap">
+              <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input
+                type="search"
+                id="search-input"
+                class="search-input"
+                placeholder="Search mods..."
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Search mods"
+              />
+              <button
+                type="button"
+                id="search-clear"
+                class="search-clear"
+                aria-label="Clear search"
+                hidden
+              >
+                ×
+              </button>
+            </div>
+
+            <div id="category-pills" class="pills" role="group" aria-label="Filter by category"></div>
+
+            <label class="sort-wrap">
+              <span class="sr-only" data-i18n="sortLabel">Sort mods</span>
+              <select id="sort-select" class="sort-select">
+                <option value="name" data-i18n="sortName">Name (A–Z)</option>
+                <option value="updated" data-i18n="sortUpdated">Recently updated</option>
+                <option value="category" data-i18n="sortCategory">Category</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="catalog-status" class="status-box" role="status" aria-live="polite" hidden></div>
+          <div id="mod-grid" class="mod-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="app" class="section" aria-labelledby="app-heading">
+        <div class="container">
+          <div class="app-card">
+            <div class="app-main">
+              <div class="app-badge-row">
+                <img src="assets/icon-128.png" alt="Ender ModMan icon" width="64" height="64" class="app-icon" />
+                <div>
+                  <div class="app-title-row">
+                    <h2 id="app-heading">Ender ModMan</h2>
+                    <span id="app-version-pill" class="ver-pill tabular-nums">v1.0.0</span>
+                  </div>
+                  <p class="app-tagline" data-i18n="appTagline">
+                    Optional companion · Open Source (MIT) · Windows 10/11
+                  </p>
+                </div>
+              </div>
+
+              <p class="app-desc" data-i18n="appDesc">
+                A lightweight portable Windows tool to preview, download, and update WORLDENDER
+                mods straight into extensions\mods. Connects only on demand — never auto-downloads
+                or auto-applies. Keep launching and applying with Newerth Forge as usual.
+              </p>
+
+              <div class="app-ctas">
+                <a
+                  id="app-download-link"
+                  class="ember-btn cta-btn"
+                  href="https://github.com/nightkungzeroone/Ender-ModMan/releases/latest/download/Ender-ModMan.exe"
+                  rel="noopener noreferrer"
+                >
+                  Download Ender-ModMan.exe
+                </a>
+                <a
+                  id="app-source-link"
+                  class="outline-btn cta-btn"
+                  href="https://github.com/nightkungzeroone/Ender-ModMan"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n="viewSource"
+                >
+                  View Source
+                </a>
+                <a
+                  id="app-release-link"
+                  class="ghost-btn cta-btn"
+                  href="https://github.com/nightkungzeroone/Ender-ModMan/releases/latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n="releaseNotes"
+                >
+                  Release Notes
+                </a>
+              </div>
+
+              <p class="app-disclaimer" data-i18n="appDisclaimer">
+                Built directly from public source by GitHub Actions using locked dependencies.
+                Unsigned binary — Windows SmartScreen may prompt on first run (More info → Run
+                anyway; requires WebView2). Use at your own discretion, or download raw .honmod
+                files above.
+              </p>
+            </div>
+
+            <div class="app-verify">
+              <h3 data-i18n="verifyTitle">Verifiable Build</h3>
+              <p class="verify-sub" data-i18n="verifySub">
+                Confirm the downloaded .exe matches the official GitHub Actions release.
+              </p>
+
+              <div class="code-field">
+                <div class="code-field-head">
+                  <span>SHA-256</span>
+                  <button type="button" id="btn-copy-app-sha" class="mini-copy" data-i18n="copy">
+                    Copy
+                  </button>
+                </div>
+                <code id="app-sha-value" class="code-val selectable">—</code>
+              </div>
+
+              <div class="code-field">
+                <div class="code-field-head">
+                  <span data-i18n="attestLabel">GitHub Attestation</span>
+                  <button type="button" id="btn-copy-attest" class="mini-copy" data-i18n="copy">
+                    Copy
+                  </button>
+                </div>
+                <code id="app-attest-value" class="code-val selectable">gh attestation verify Ender-ModMan.exe --owner nightkungzeroone</code>
+              </div>
+
+              <div class="app-facts">
+                <div>
+                  <span class="fact-label" data-i18n="factSize">Size</span>
+                  <strong id="app-size-val" class="tabular-nums">—</strong>
+                </div>
+                <div>
+                  <span class="fact-label" data-i18n="factPublished">Released</span>
+                  <strong id="app-date-val" class="tabular-nums">—</strong>
+                </div>
+                <div>
+                  <span class="fact-label" data-i18n="factBase">Based on</span>
+                  <strong>HoNR_ModMan 2.0.2</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="install" class="section" aria-labelledby="install-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="install-heading" data-i18n="installTitle">How to Install</h2>
+              <p class="section-meta" data-i18n="installSub">
+                Works cleanly alongside Newerth Forge — no separate .exe required.
+              </p>
+            </div>
+          </div>
+
+          <ol class="steps-grid">
+            <li class="step-card">
+              <span class="step-num tabular-nums">1</span>
+              <h3 data-i18n="step1Title">Download .honmod</h3>
+              <p data-i18n="step1Body">
+                Pick any mod from the catalog above and click Download .honmod. If a mod lists
+                Ender Options Hub as a requirement, download it too.
+              </p>
+            </li>
+            <li class="step-card">
+              <span class="step-num tabular-nums">2</span>
+              <h3 data-i18n="step2Title">Place in extensions\mods</h3>
+              <p data-i18n="step2Body">
+                Copy the .honmod file into your HoN Reborn extensions\mods folder (or add it
+                directly inside Newerth Forge → Custom Mod).
+              </p>
+            </li>
+            <li class="step-card">
+              <span class="step-num tabular-nums">3</span>
+              <h3 data-i18n="step3Title">Enable &amp; Launch</h3>
+              <p data-i18n="step3Body">
+                Enable the mod in Newerth Forge, apply, and launch the game. Enable only one full
+                HUD mod at a time (e.g. Emberforge, Ironbound, Dragonforge, or Pixelforge).
+              </p>
+            </li>
+          </ol>
+
+          <div class="callout-warn" role="note">
+            <div class="callout-icon" aria-hidden="true">!</div>
+            <div class="callout-body">
+              <h3 data-i18n="forgeNoteTitle">Using Ender Hero Bars with Newerth Forge?</h3>
+              <p data-i18n="forgeNoteBody">
+                Disable Newerth Forge's custom name option first so the hero health bar doesn't
+                conflict:
+              </p>
+              <ul class="path-list selectable">
+                <li>
+                  <strong>EN:</strong>
+                  <code>Settings → General → Launch and Mods</code> → uncheck
+                  <strong><code>Custom Name and Profile</code></strong> → <code>SAVE</code>
+                </li>
+                <li>
+                  <strong>TH:</strong>
+                  <code>ตั้งค่า → ทั่วไป → การเปิดเกมและ Mod</code> → ปิด
+                  <strong><code>ชื่อและโปรไฟล์กำหนดเอง</code></strong> → <code>บันทึก</code>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>WORLDENDER</strong> ·
+          <span data-i18n="footerTag">HoN Reborn Community Mods · MIT License</span>
+          <p class="footer-credits" data-i18n="footerCredits">
+            Ender ModMan apply engine is based on HoNR_ModMan v2.0.2 by RedBear (with upstream
+            credits to Notausgang, Project-KONGOR-Open-Source, and Chaca). Thanks to Newerth Forge.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a
+            href="https://github.com/nightkungzeroone/ender-mods/releases/tag/mods"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="footerRawRepo"
+          >
+            Raw .honmod Releases
+          </a>
+          <a
+            href="https://github.com/nightkungzeroone/Ender-ModMan"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ender-ModMan GitHub
+          </a>
+          <a
+            href="https://github.com/worldender-honreborn/worldender-honreborn.github.io"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="footerSiteSource"
+          >
+            Site Source
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Preview Lightbox (native modal <dialog>, no redundant role/aria-modal per modern-web-guidance) -->
+    <dialog id="lightbox" class="we-dialog lightbox-dialog" closedby="any" aria-labelledby="lb-title">
+      <div class="lb-head">
+        <div class="lb-title-wrap">
+          <h1 id="lb-title" class="lb-title">Preview</h1>
+          <span id="lb-caption" class="lb-caption"></span>
+        </div>
+        <div class="lb-head-right">
+          <span id="lb-counter" class="lb-counter tabular-nums">1 / 1</span>
+          <form method="dialog">
+            <button type="submit" class="icon-close-btn" aria-label="Close preview" autofocus>×</button>
+          </form>
+        </div>
+      </div>
+      <div class="lb-stage">
+        <button type="button" id="lb-prev" class="lb-nav lb-prev" aria-label="Previous image">‹</button>
+        <img id="lb-img" class="lb-img" alt="" decoding="async" />
+        <button type="button" id="lb-next" class="lb-nav lb-next" aria-label="Next image">›</button>
+      </div>
+      <div id="lb-thumbs" class="lb-thumbs scroller" role="group" aria-label="Thumbnails"></div>
+    </dialog>
+
+    <!-- Connect Custom Catalog Dialog -->
+    <dialog id="catalog-dialog" class="we-dialog connect-dialog" closedby="any" aria-labelledby="cd-title">
+      <div class="cd-head">
+        <h1 id="cd-title" class="cd-title" data-i18n="cdTitle">Connect a Mod Catalog</h1>
+        <form method="dialog">
+          <button type="submit" class="icon-close-btn" aria-label="Close dialog">×</button>
+        </form>
+      </div>
+      <form id="cd-form" class="cd-body">
+        <p class="cd-desc" data-i18n="cdDesc">
+          Enter any creator's GitHub shorthand (owner/repo) or a direct HTTPS catalog.json URL to
+          preview and download their .honmod files.
+        </p>
+        <label class="cd-label" for="cd-input" data-i18n="cdLabel">Catalog URL or owner/repo</label>
+        <input
+          id="cd-input"
+          type="text"
+          class="cd-input selectable"
+          placeholder="owner/repo or https://.../catalog.json"
+          autocomplete="off"
+          spellcheck="false"
+          autofocus
+          required
+        />
+        <p id="cd-error" class="cd-error" role="alert" hidden></p>
+        <p class="cd-hint" data-i18n="cdHint">
+          Note: Browsers require CORS headers (raw.githubusercontent.com or GitHub Pages work
+          directly; GitHub Releases redirect without CORS — use Ender ModMan for release-hosted
+          feeds). Only .honmod downloads are allowed.
+        </p>
+        <div class="cd-actions">
+          <button type="button" id="cd-reset" class="ghost-btn" data-i18n="backToOfficial">
+            Back to WORLDENDER
+          </button>
+          <button type="submit" class="ember-btn" data-i18n="cdConnect">Connect</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

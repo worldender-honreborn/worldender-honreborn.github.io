@@ -1,0 +1,98 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    # Auto-sync catalog.json and latest Ender-ModMan release every hour
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout site
+        uses: actions/checkout@v4
+
+      - name: Sync live catalog.json & latest Ender-ModMan release
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _dist
+          cp -r site/. _dist/
+
+          echo "Fetching latest catalog.json..."
+          if curl -fsSL --retry 3 --retry-delay 2 --max-time 30 \
+            -H "User-Agent: worldender-honreborn-pages" \
+            "https://github.com/nightkungzeroone/ender-mods/releases/latest/download/catalog.json" \
+            -o /tmp/catalog.json; then
+            python3 - <<'PY'
+          import json, pathlib, shutil
+          data = json.loads(pathlib.Path('/tmp/catalog.json').read_text('utf-8'))
+          assert isinstance(data.get('mods'), list) and len(data['mods']) > 0, 'empty mods'
+          shutil.copyfile('/tmp/catalog.json', '_dist/catalog.json')
+          print(f"Synced catalog.json: {len(data['mods'])} mods, updatedAt={data.get('updatedAt')}")
+          PY
+          else
+            echo "Warning: catalog.json fetch failed; keeping committed fallback."
+          fi
+
+          echo "Fetching latest Ender-ModMan release metadata..."
+          if curl -fsSL --retry 3 --retry-delay 2 --max-time 30 \
+            -H "User-Agent: worldender-honreborn-pages" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/nightkungzeroone/Ender-ModMan/releases/latest" \
+            -o /tmp/app-rel.json; then
+            python3 - <<'PY'
+          import json, pathlib
+          rel = json.loads(pathlib.Path('/tmp/app-rel.json').read_text('utf-8'))
+          assets = rel.get('assets') or []
+          exe = next((a for a in assets if a.get('name') == 'Ender-ModMan.exe'), None)
+          if exe:
+              digest = exe.get('digest') or ''
+              sha = digest[7:].upper() if digest.startswith('sha256:') else ''
+              out = {
+                  'version': rel.get('tag_name', ''),
+                  'publishedAt': rel.get('published_at', ''),
+                  'releaseUrl': rel.get('html_url', ''),
+                  'repoUrl': 'https://github.com/nightkungzeroone/Ender-ModMan',
+                  'fileName': exe.get('name', 'Ender-ModMan.exe'),
+                  'sizeBytes': exe.get('size', 0),
+                  'downloadUrl': exe.get('browser_download_url', ''),
+                  'sha256': sha,
+              }
+              pathlib.Path('_dist/app-release.json').write_text(json.dumps(out, indent=2) + '\n', 'utf-8')
+              print(f"Synced app-release.json: {out['version']} ({out['sizeBytes']} B)")
+          PY
+          else
+            echo "Warning: Ender-ModMan release fetch failed; keeping committed fallback."
+          fi
+
+          touch _dist/.nojekyll
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
